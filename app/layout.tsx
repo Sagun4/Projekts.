@@ -24,11 +24,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-       <header>This is a header</header>
-        {children}
+      <body>
+       <header>Projekts</header>
+       <main>{children}</main>
         <footer>This is a footer</footer>
 
       </body>
