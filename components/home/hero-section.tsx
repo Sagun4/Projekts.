@@ -12,7 +12,7 @@ const Pbadge =()=>{
     Get connected and share your ideas</Badge>
 
 }
-export default function Home() {
+export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gray-50 py-20 px-4 sm:px-6 lg:px-8">
     <div className="wrapper">
@@ -45,7 +45,6 @@ export default function Home() {
       </div>
     </div>
     </div>
-    <Cards />
     </section>
     
    

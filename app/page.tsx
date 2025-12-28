@@ -1,8 +1,10 @@
-import Home from "./home/hero-section";
+import HeroSection from "../components/home/hero-section";
+import Featured from "../components/home/featured";
 export default function Page() {
   return (
     <div>
-      <Home />
+      <HeroSection />
+      <Featured/>
     </div>
   );
 }
