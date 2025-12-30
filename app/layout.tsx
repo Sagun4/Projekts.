@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import Header from "@/components/ui/common/header";
+import Footer from "@/components/ui/common/footer";
+import { ClerkProvider } from "@clerk/nextjs";
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,13 +27,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+      <ClerkProvider>
     <html lang="en">
-      <body>
-       <header>Projekts</header>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+       <Header />
        <main>{children}</main>
-        <footer>This is a footer</footer>
-
+       <Footer />
       </body>
     </html>
+    </ClerkProvider>
   );
 }
