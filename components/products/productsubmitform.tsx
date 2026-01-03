@@ -112,9 +112,9 @@ export default function ProductSubmitForm() {
 
     return (
         <Card className="max-w-2xl mx-auto">
-            <CardHeader>
-                <CardTitle>Submit Your Product</CardTitle>
-                <CardDescription>
+            <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="text-xl sm:text-2xl">Submit Your Product</CardTitle>
+                <CardDescription className="text-sm sm:text-base">
                     Share your product with the community. All submissions will be reviewed before going live.
                 </CardDescription>
                 {organization && (
@@ -134,13 +134,13 @@ export default function ProductSubmitForm() {
                     </div>
                 )}
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-4 sm:p-6">
                 {error && (
-                    <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+                    <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-xs sm:text-sm">
                         {error}
                     </div>
                 )}
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                     <div className="space-y-2">
                         <Label htmlFor="name">Product Name *</Label>
                         <Input

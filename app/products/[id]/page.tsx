@@ -27,37 +27,39 @@ export default async function Page({
 
     return (
         <div className="min-h-screen bg-background">
-            <div className="wrapper py-12">
+            <div className="wrapper py-6 sm:py-8 md:py-12">
                 <div className="max-w-4xl mx-auto">
                     {/* Back button */}
-                    <Button variant="ghost" asChild className="mb-6">
+                    <Button variant="ghost" asChild className="mb-4 sm:mb-6">
                         <Link href="/">← Back to Products</Link>
                     </Button>
 
                     {/* Product Header */}
-                    <Card className="mb-8">
-                        <CardHeader>
-                            <div className="flex items-start justify-between gap-4">
-                                <div className="flex-1">
-                                    <CardTitle className="text-3xl mb-2">{product.name}</CardTitle>
+                    <Card className="mb-6 sm:mb-8">
+                        <CardHeader className="p-4 sm:p-6">
+                            <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                                <div className="flex-1 w-full">
+                                    <CardTitle className="text-2xl sm:text-3xl mb-2">{product.name}</CardTitle>
                                     {product.tagline && (
-                                        <CardDescription className="text-lg">
+                                        <CardDescription className="text-base sm:text-lg">
                                             {product.tagline}
                                         </CardDescription>
                                     )}
                                 </div>
-                                <VoteButton 
-                                    productId={product.id} 
-                                    initialVoteCount={product.voteCount}
-                                    initialUserVote={userVote}
-                                />
+                                <div className="w-full sm:w-auto flex justify-center sm:justify-end">
+                                    <VoteButton 
+                                        productId={product.id} 
+                                        initialVoteCount={product.voteCount}
+                                        initialUserVote={userVote}
+                                    />
+                                </div>
                             </div>
 
                             {/* Tags */}
                             {product.tags && product.tags.length > 0 && (
                                 <div className="flex flex-wrap gap-2 mt-4">
                                     {product.tags.map((tag, index) => (
-                                        <Badge key={index} variant="secondary">
+                                        <Badge key={index} variant="secondary" className="text-xs sm:text-sm">
                                             {tag}
                                         </Badge>
                                     ))}
@@ -65,9 +67,9 @@ export default async function Page({
                             )}
 
                             {/* Meta info */}
-                            <div className="flex items-center gap-4 text-sm text-muted-foreground mt-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground mt-4">
                                 <div className="flex items-center gap-1">
-                                    <Calendar className="h-4 w-4" />
+                                    <Calendar className="h-3 w-3 sm:h-4 sm:w-4" />
                                     <span>
                                         Added {product.createdAt ? formatDistanceToNow(new Date(product.createdAt), { addSuffix: true }) : 'recently'}
                                     </span>
@@ -80,7 +82,7 @@ export default async function Page({
                             </div>
                         </CardHeader>
 
-                        <CardContent>
+                        <CardContent className="p-4 sm:p-6">
                             {/* Website Link */}
                             {product.websiteUrl && (
                                 <Button asChild className="w-full sm:w-auto mb-6">
@@ -93,8 +95,8 @@ export default async function Page({
                             {/* Description */}
                             {product.description && (
                                 <div className="prose dark:prose-invert max-w-none">
-                                    <h3 className="text-xl font-semibold mb-3">About</h3>
-                                    <p className="whitespace-pre-wrap text-muted-foreground leading-relaxed">
+                                    <h3 className="text-lg sm:text-xl font-semibold mb-3">About</h3>
+                                    <p className="whitespace-pre-wrap text-muted-foreground leading-relaxed text-sm sm:text-base">
                                         {product.description}
                                     </p>
                                 </div>
