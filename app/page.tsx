@@ -3,6 +3,8 @@ import HeroSection from "../components/home/hero-section";
 import Featured from "../components/home/featured";
 import RecentlyAdded from "../components/home/recently-added";
 
+export const dynamic = 'force-dynamic';
+
 function FeaturedSkeleton() {
   return (
     <section className="py-20 bg-muted/dark">

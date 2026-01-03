@@ -6,6 +6,8 @@ import SectionHeader from "@/components/ui/common/sectionHeader";
 import { Shield } from "lucide-react";
 import { Suspense } from "react";
 
+export const dynamic = 'force-dynamic';
+
 function ProductsSkeleton() {
   return (
     <div className="grid gap-4">

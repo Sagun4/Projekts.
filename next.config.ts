@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Enable component caching
-  cacheComponents: true,
+  // Note: cacheComponents is disabled because it conflicts with dynamic segments
+  // Enable when all routes are static
   
   // Allow images from Clerk
   images: {

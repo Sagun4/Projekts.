@@ -5,7 +5,16 @@ import { auth } from "@clerk/nextjs/server";
 
 export async function getFeaturedProducts(limit: number = 8) {
   try {
-    const { userId } = await auth();
+    let userId: string | null = null;
+    try {
+      const auth_result = await auth();
+      userId = auth_result?.userId || null;
+    } catch (authError: any) {
+      // Silently handle prerender errors - these are expected during build time
+      if (!authError?.message?.includes("prerendering") && !authError?.message?.includes("Clerk")) {
+        console.error("Error getting auth:", authError);
+      }
+    }
     const featuredProducts = await db
       .select()
       .from(products)
@@ -37,7 +46,16 @@ export async function getFeaturedProducts(limit: number = 8) {
 
 export async function getAllProducts() {
   try {
-    const { userId } = await auth();
+    let userId: string | null = null;
+    try {
+      const auth_result = await auth();
+      userId = auth_result?.userId || null;
+    } catch (authError: any) {
+      // Silently handle prerender errors - these are expected during build time
+      if (!authError?.message?.includes("prerendering") && !authError?.message?.includes("Clerk")) {
+        console.error("Error getting auth:", authError);
+      }
+    }
     const allProducts = await db
       .select()
       .from(products)
@@ -68,7 +86,16 @@ export async function getAllProducts() {
 
 export async function getRecentlyLaunchedProducts(limit: number = 8) {
   try {
-    const { userId } = await auth();
+    let userId: string | null = null;
+    try {
+      const auth_result = await auth();
+      userId = auth_result?.userId || null;
+    } catch (authError: any) {
+      // Silently handle prerender errors - these are expected during build time
+      if (!authError?.message?.includes("prerendering") && !authError?.message?.includes("Clerk")) {
+        console.error("Error getting auth:", authError);
+      }
+    }
     const recentProducts = await db
       .select()
       .from(products)

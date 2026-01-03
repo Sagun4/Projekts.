@@ -4,6 +4,8 @@ import SectionHeader from "@/components/ui/common/sectionHeader";
 import ProductFilters from "@/components/products/product-filters";
 import { Compass } from "lucide-react";
 
+export const dynamic = 'force-dynamic';
+
 function ProductsSkeleton() {
   return (
     <div className="space-y-6">
