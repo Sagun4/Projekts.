@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function Error({
   error,
@@ -13,6 +14,9 @@ export default function Error({
 }) {
   useEffect(() => {
     console.error(error);
+    toast.error("Something went wrong!", {
+      description: "An error occurred while loading this page.",
+    });
   }, [error]);
 
   return (

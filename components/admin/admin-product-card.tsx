@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Check, X, Trash2, ExternalLink } from "lucide-react";
 import { approveProduct, rejectProduct, deleteProduct } from "@/lib/products/admin-actions";
 import { formatDistanceToNow } from "date-fns";
+import { toast } from "sonner";
 
 interface Product {
   id: number;
@@ -31,8 +32,13 @@ export default function AdminProductCard({ product }: { product: Product }) {
     const result = await approveProduct(product.id);
     if (result.success) {
       setLocalStatus("approved");
+      toast.success("Product Approved", {
+        description: `"${product.name}" has been approved and is now visible.`,
+      });
     } else {
-      alert(result.error || "Failed to approve product");
+      toast.error("Approval Failed", {
+        description: result.error || "Failed to approve product",
+      });
     }
     setIsLoading(false);
   };
@@ -42,24 +48,42 @@ export default function AdminProductCard({ product }: { product: Product }) {
     const result = await rejectProduct(product.id);
     if (result.success) {
       setLocalStatus("rejected");
+      toast.success("Product Rejected", {
+        description: `"${product.name}" has been rejected.`,
+      });
     } else {
-      alert(result.error || "Failed to reject product");
+      toast.error("Rejection Failed", {
+        description: result.error || "Failed to reject product",
+      });
     }
     setIsLoading(false);
   };
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this product? This action cannot be undone.")) {
-      return;
-    }
-    
-    setIsLoading(true);
-    const result = await deleteProduct(product.id);
-    if (!result.success) {
-      alert(result.error || "Failed to delete product");
-      setIsLoading(false);
-    }
-    // If successful, the card will be removed via revalidation
+    toast.warning(`Delete "${product.name}"?`, {
+      description: "This action cannot be undone.",
+      action: {
+        label: "Delete",
+        onClick: async () => {
+          setIsLoading(true);
+          const result = await deleteProduct(product.id);
+          if (result.success) {
+            toast.success("Product Deleted", {
+              description: `"${product.name}" has been permanently deleted.`,
+            });
+          } else {
+            toast.error("Deletion Failed", {
+              description: result.error || "Failed to delete product",
+            });
+            setIsLoading(false);
+          }
+        },
+      },
+      cancel: {
+        label: "Cancel",
+        onClick: () => {},
+      },
+    });
   };
 
   const getStatusBadge = () => {

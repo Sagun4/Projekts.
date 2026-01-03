@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Header from "@/components/ui/common/header";
 import Footer from "@/components/ui/common/footer";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "@/components/ui/sonner";
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -85,6 +86,7 @@ export default function RootLayout({
             <Header />
             <main>{children}</main>
             <Footer />
+            <Toaster position="top-right" richColors closeButton />
           </ClerkProvider>
         </Suspense>
       </body>

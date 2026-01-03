@@ -10,6 +10,7 @@ import { Loader2, Building2, User } from "lucide-react";
 import { submitProduct } from "@/lib/products/product-actions";
 import { useRouter } from "next/navigation";
 import { productSchema } from "@/lib/products/product-validation";
+import { toast } from "sonner";
 
 export default function ProductSubmitForm() {
     const router = useRouter();
@@ -72,6 +73,9 @@ export default function ProductSubmitForm() {
                 });
                 setFieldErrors(formattedErrors);
                 setError("Please fix the errors below");
+                toast.error("Validation Error", {
+                    description: "Please fix the errors in the form",
+                });
                 setIsSubmitting(false);
                 return;
             }
@@ -88,10 +92,15 @@ export default function ProductSubmitForm() {
                     websiteUrl: "",
                     tags: "",
                 });
-                alert(result.message);
+                toast.success("Product Submitted!", {
+                    description: result.message || "Your product has been submitted for review.",
+                });
                 router.push("/");
             } else {
                 setError(result.error || "An error occurred");
+                toast.error("Submission Failed", {
+                    description: result.error || "An error occurred while submitting your product.",
+                });
                 if (result.fieldErrors) {
                     const formattedErrors: Record<string, string> = {};
                     Object.entries(result.fieldErrors).forEach(([key, value]) => {
@@ -105,6 +114,9 @@ export default function ProductSubmitForm() {
         } catch (error) {
             console.error("Error submitting product:", error);
             setError("An unexpected error occurred. Please try again.");
+            toast.error("Error", {
+                description: "An unexpected error occurred. Please try again.",
+            });
         } finally {
             setIsSubmitting(false);
         }

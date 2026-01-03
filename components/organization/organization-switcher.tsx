@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export default function OrganizationSwitcher() {
   const { organization } = useOrganization();
@@ -43,7 +44,10 @@ export default function OrganizationSwitcher() {
         
         {/* Personal Account */}
         <DropdownMenuItem
-          onClick={() => setActive?.({ organization: null })}
+          onClick={() => {
+            setActive?.({ organization: null });
+            toast.success("Switched to Personal Account");
+          }}
           className="cursor-pointer"
         >
           <div className="flex items-center gap-2">
@@ -60,7 +64,10 @@ export default function OrganizationSwitcher() {
         {userMemberships.data.map((membership) => (
           <DropdownMenuItem
             key={membership.organization.id}
-            onClick={() => setActive?.({ organization: membership.organization.id })}
+            onClick={() => {
+              setActive?.({ organization: membership.organization.id });
+              toast.success(`Switched to ${membership.organization.name}`);
+            }}
             className="cursor-pointer"
           >
             <div className="flex items-center gap-2">

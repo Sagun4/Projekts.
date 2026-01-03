@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUp, ArrowDown, Loader2 } from "lucide-react";
 import { upvoteProduct, downvoteProduct } from "@/lib/products/product-actions";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 interface VoteButtonProps {
   productId: number;
@@ -36,11 +37,15 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
           router.refresh();
         });
       } else if (result.error) {
-        alert(result.error);
+        toast.error("Vote Failed", {
+          description: result.error,
+        });
       }
     } catch (error) {
       console.error("Error upvoting:", error);
-      alert("An error occurred while voting");
+      toast.error("Error", {
+        description: "An error occurred while voting. Please try again.",
+      });
     } finally {
       setIsVoting(false);
     }
@@ -63,11 +68,15 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
           router.refresh();
         });
       } else if (result.error) {
-        alert(result.error);
+        toast.error("Vote Failed", {
+          description: result.error,
+        });
       }
     } catch (error) {
       console.error("Error downvoting:", error);
-      alert("An error occurred while voting");
+      toast.error("Error", {
+        description: "An error occurred while voting. Please try again.",
+      });
     } finally {
       setIsVoting(false);
     }
