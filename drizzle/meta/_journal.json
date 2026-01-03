@@ -8,6 +8,13 @@
       "when": 1767113076355,
       "tag": "0000_purple_stepford_cuckoos",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1767429963472,
+      "tag": "0001_abandoned_timeslip",
+      "breakpoints": true
     }
   ]
 }

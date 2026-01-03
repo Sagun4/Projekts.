@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Header from "@/components/ui/common/header";
 import Footer from "@/components/ui/common/footer";
 import { ClerkProvider } from "@clerk/nextjs";
@@ -17,8 +18,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Projet",
-  description: "A Next.js project",
+  title: {
+    default: "Projekts. - Discover Amazing Products",
+    template: "%s | Projekts.",
+  },
+  description: "Discover, vote, and share amazing products from the community. A product discovery platform for innovators and creators.",
+  keywords: ["products", "discovery", "voting", "community", "innovation", "startups"],
+  authors: [{ name: "Projekts. Team" }],
+  creator: "Projekts.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    title: "Projekts. - Discover Amazing Products",
+    description: "Discover, vote, and share amazing products from the community.",
+    siteName: "Projekts.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projekts. - Discover Amazing Products",
+    description: "Discover, vote, and share amazing products from the community.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -27,14 +52,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-      <ClerkProvider>
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-       <Header />
-       <main>{children}</main>
-       <Footer />
+        <Suspense fallback={
+          <div className="min-h-screen flex flex-col">
+            <div className="h-16 w-full border-b bg-background animate-pulse" />
+            <div className="flex-1" />
+            <div className="w-full h-64 bg-muted animate-pulse" />
+          </div>
+        }>
+          <ClerkProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </ClerkProvider>
+        </Suspense>
       </body>
     </html>
-    </ClerkProvider>
   );
 }

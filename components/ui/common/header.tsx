@@ -1,16 +1,20 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Home, Compass } from "lucide-react";
+import { Home, Compass, Shield } from "lucide-react";
 import { SignInButton, SignUpButton, UserButton, SignedIn, SignedOut } from "@clerk/nextjs";
+import { isAdmin } from "@/lib/auth/admin";
+import OrganizationSwitcher from "@/components/organization/organization-switcher";
 
-export default function Header() {
+export default async function Header() {
+    const admin = await isAdmin();
+
     return (
         <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
             <div className="wrapper">
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center space-x-2">
-                        <div className="font-bold text-2xl">Projekts</div>
+                        <div className="font-bold text-2xl">Projekts.</div>
                     </Link>
 
                     {/* Navigation */}
@@ -23,6 +27,12 @@ export default function Header() {
                             <Compass className="h-4 w-4" />
                             Explore
                         </Link>
+                        {admin && (
+                            <Link href="/admin" className="transition-colors hover:text-foreground/80 text-foreground/60 flex items-center gap-2">
+                                <Shield className="h-4 w-4" />
+                                Admin
+                            </Link>
+                        )}
                     </nav>
 
                     {/* Actions */}
@@ -40,6 +50,7 @@ export default function Header() {
                             </SignUpButton>
                         </SignedOut>
                         <SignedIn>
+                            <OrganizationSwitcher />
                             <UserButton />
                         </SignedIn>
                     </div>

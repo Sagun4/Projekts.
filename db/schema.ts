@@ -8,6 +8,7 @@ import {
   json,
   uniqueIndex,
   index,
+  primaryKey,
 } from "drizzle-orm/pg-core";
 
 // ============= PRODUCTS =============
@@ -45,5 +46,20 @@ export const products = pgTable(
     organizationIdx: index("products_organization_idx").on(
       table.organizationId
     ),
+  })
+);
+
+// ============= VOTES =============
+export const votes = pgTable(
+  "votes",
+  {
+    userId: varchar("user_id", { length: 255 }).notNull(),
+    productId: integer("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+    voteType: varchar("vote_type", { length: 10 }).notNull(), // 'up' or 'down'
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.userId, table.productId] }),
+    productIdx: index("votes_product_idx").on(table.productId),
   })
 );

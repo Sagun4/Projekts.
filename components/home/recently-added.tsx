@@ -4,45 +4,45 @@ import { CornerRightUpIcon } from "lucide-react";
 import Link from "next/link";
 import ProductCard from "../products/product-card";
 import { RocketIcon} from "lucide-react";
-const RecentlyAddedProducts = [
-    {
-        id: 3,
-        name: "NewGadget",
-        description: "This is a recently added product.",
-        tags: ["Latest", "Trending"],
-        votes: 45,
-        isfeatured: false,
-        slug: "new-gadget",
-        voteCount: 45
-    },
-    {
-        id: 4,
-        name: "CoolWidget",
-        description: "This is another recently added product.",
-        tags: ["New Arrival"],
-        votes: 30,
-        isfeatured: false,
-        slug: "cool-widget",
-        voteCount: 30
-    }
-]
-export default function () {
+import { getRecentlyLaunchedProducts } from "@/lib/products/products-select";
+
+export default async function RecentlyAdded() {
+    const recentProducts = await getRecentlyLaunchedProducts(6);
+
     return (
-        <div>
-            <section className="py-20 bg-muted/dark">
+        <section className="py-20 bg-linear-to-b from-background to-muted/20">
             <div className="wrapper">
-                <div className="flex items-center 
-                justify-between mb-8 " >
-                   <h1><SectionHeader title="Recently Added Products" icon={RocketIcon} description="Check out our recently added products" /></h1>
-                   <Button asChild variant={"outline"} className="m-4"><Link href="/explore">See All <CornerRightUpIcon /></Link></Button>
+                <div className="flex items-center justify-between mb-8">
+                   <h1><SectionHeader title="Recently Added" icon={RocketIcon} description="Fresh projects from innovative creators" /></h1>
+                   <Button asChild variant="outline" className="m-4 group">
+                       <Link href="/explore" className="gap-2">
+                           See All 
+                           <CornerRightUpIcon className="h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                       </Link>
+                   </Button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {RecentlyAddedProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
+                {recentProducts.length > 0 ? (
+                    <div className="grid-wrapper">
+                        {recentProducts.map((product) => (
+                            <ProductCard key={product.id} product={product} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="flex flex-col items-center justify-center py-16 text-center">
+                        <div className="relative mb-6">
+                            <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl" />
+                            <RocketIcon className="relative h-16 w-16 text-primary" />
+                        </div>
+                        <h3 className="text-xl font-semibold mb-2">No Products Yet</h3>
+                        <p className="text-muted-foreground mb-6 max-w-md">
+                            There are no recently launched products at the moment. Check back soon for new additions!
+                        </p>
+                        <Button asChild>
+                            <Link href="/submit">Submit a Product</Link>
+                        </Button>
+                    </div>
+                )}
                </div>
         </section>
-        </div>
     );
 }
