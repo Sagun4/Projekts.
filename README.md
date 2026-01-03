@@ -1,6 +1,6 @@
 # Projekts. - Product Discovery Platform
 
-A modern product discovery and voting platform built with Next.js 15, featuring authentication, organization support, and admin moderation.
+A modern product discovery and voting platform built with Next.js 16, featuring authentication, organization support, and admin moderation.
 
 ## Features
 
