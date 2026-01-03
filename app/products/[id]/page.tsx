@@ -3,7 +3,7 @@ import { getProductBySlug, getUserVote } from "@/lib/products/product-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink, Calendar } from "lucide-react";
+import { ExternalLink, Calendar, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import VoteButton from "@/components/products/vote-button";
@@ -30,9 +30,13 @@ export default async function Page({
             <div className="wrapper py-6 sm:py-8 md:py-12">
                 <div className="max-w-4xl mx-auto">
                     {/* Back button */}
-                    <Button variant="ghost" asChild className="mb-4 sm:mb-6">
-                        <Link href="/">← Back to Products</Link>
-                    </Button>
+                    <Link 
+                        href="/explore" 
+                        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-4 sm:mb-6 group"
+                    >
+                        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+                        <span>Back to Products</span>
+                    </Link>
 
                     {/* Product Header */}
                     <Card className="mb-6 sm:mb-8">
