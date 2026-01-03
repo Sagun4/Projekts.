@@ -15,9 +15,9 @@ interface Product{
 export default function ProductCard({ product }: { product: Product }) {
     return (
        <Link href={`/products/${product.slug}`}>
-        <Card className="group relative overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all duration-300 cursor-pointer h-full border-border/80 hover:border-primary/50">
+        <Card className="group relative overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all duration-300 cursor-pointer h-full border-border/80">
             {/* Gradient background effect on hover */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             
             <div className="relative p-6 flex flex-col h-full gap-4">
                 {/* Header section with name and vote count */}
@@ -28,7 +28,7 @@ export default function ProductCard({ product }: { product: Product }) {
                             <p className="text-xs text-muted-foreground line-clamp-1">{product.tagline}</p>
                         )}
                     </div>
-                    <div className="flex flex-col items-center gap-0.5 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-lg p-2 shrink-0 min-w-fit">
+                    <div className="flex flex-col items-center gap-0.5 bg-linear-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-lg p-2 shrink-0 min-w-fit">
                         <ArrowUp className="h-4 w-4 text-primary" />
                         <span className="font-bold text-sm text-primary">{product.voteCount}</span>
                     </div>
@@ -36,14 +36,14 @@ export default function ProductCard({ product }: { product: Product }) {
                 
                 {/* Description */}
                 {product.description && (
-                    <p className="text-sm text-muted-foreground line-clamp-2 flex-shrink-0">{product.description}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2 shrink-0">{product.description}</p>
                 )}
                 
                 {/* Tags section */}
                 {product.tags && product.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1 pt-2">
                         {product.tags.slice(0, 3).map((tag, index) => (
-                            <span key={index} className="bg-secondary/80 hover:bg-secondary text-secondary-foreground text-xs font-medium px-2 py-1 rounded-md transition-colors duration-200">{tag}</span>
+                            <span key={index} className="bg-primary/10 hover:bg-primary/20 text-primary text-xs font-medium px-2 py-1 rounded-md transition-colors duration-200 border border-primary/20">{tag}</span>
                         ))}
                         {product.tags.length > 3 && (
                             <span className="text-xs text-muted-foreground px-2 py-1">+{product.tags.length - 3}</span>

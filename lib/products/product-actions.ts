@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { products, votes } from "@/db/schema";
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { productSchema, type ProductFormData } from "./product-validation";
 import { eq, desc, and, sql } from "drizzle-orm";
@@ -19,6 +19,12 @@ export async function submitProduct(data: ProductFormData) {
       };
     }
 
+    // Get user details for display name
+    const user = await currentUser();
+    const submittedByName = user?.firstName && user?.lastName 
+      ? `${user.firstName} ${user.lastName}`
+      : user?.username || user?.emailAddresses?.[0]?.emailAddress || "Anonymous";
+
     // Validate data with Zod
     const validationResult = productSchema.safeParse(data);
     
@@ -34,6 +40,18 @@ export async function submitProduct(data: ProductFormData) {
 
     const validatedData = validationResult.data;
 
+    // Check if slug already exists
+    const existingProduct = await db.query.products.findFirst({
+      where: eq(products.slug, validatedData.slug),
+    });
+
+    if (existingProduct) {
+      return {
+        success: false,
+        error: "This slug is already taken. Please choose a different name or modify the slug to make it unique.",
+      };
+    }
+
     // Insert product into database
     await db.insert(products).values({
       name: validatedData.name,
@@ -45,7 +63,7 @@ export async function submitProduct(data: ProductFormData) {
       userId: userId,
       organizationId: orgId || null,
       status: "pending",
-      submittedBy: "user", // You can enhance this with user's name from Clerk
+      submittedBy: submittedByName,
     });
 
     // Revalidate relevant pages
@@ -63,10 +81,10 @@ export async function submitProduct(data: ProductFormData) {
     console.error("Error submitting product:", error);
     
     // Check for unique constraint violation (duplicate slug)
-    if (error?.code === "23505" && error?.constraint === "products_slug_idx") {
+    if (error?.code === "23505") {
       return {
         success: false,
-        error: "This slug is already taken. Please choose a different one.",
+        error: "This slug is already taken. Please choose a different name or modify the slug to make it unique.",
       };
     }
 

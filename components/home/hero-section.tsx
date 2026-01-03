@@ -80,7 +80,7 @@ export default function HeroSection() {
               <h3 className="relative text-4xl font-bold mb-2 bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
                 50K+
               </h3>
-              <p className="relative text-muted-foreground text-sm font-medium">Monthly Votes</p>
+              <p className="relative text-muted-foreground text-sm font-medium">Monthly Views</p>
             </div>
             
             <div className="group relative p-8 bg-linear-to-br from-background to-muted/50 border border-border rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">

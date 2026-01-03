@@ -4,6 +4,7 @@ import { Home, Compass, Shield } from "lucide-react";
 import { SignInButton, SignUpButton, UserButton, SignedIn, SignedOut } from "@clerk/nextjs";
 import { isAdmin } from "@/lib/auth/admin";
 import OrganizationSwitcher from "@/components/organization/organization-switcher";
+import ThemeToggle from "@/components/theme-toggle";
 
 export default async function Header() {
     const admin = await isAdmin();
@@ -37,6 +38,7 @@ export default async function Header() {
 
                     {/* Actions */}
                     <div className="flex items-center space-x-2">
+                        <ThemeToggle />
                         <SignedOut>
                             <SignInButton mode="modal">
                                 <Button variant="ghost">
