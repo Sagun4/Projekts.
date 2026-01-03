@@ -15,7 +15,7 @@ A modern product discovery and voting platform built with Next.js 16, featuring 
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Database**: Neon PostgreSQL + Drizzle ORM
 - **Authentication**: Clerk
