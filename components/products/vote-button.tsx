@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUp, ArrowDown, Loader2 } from "lucide-react";
 import { upvoteProduct, downvoteProduct } from "@/lib/products/product-actions";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 interface VoteButtonProps {
@@ -14,15 +13,12 @@ interface VoteButtonProps {
 }
 
 export default function VoteButton({ productId, initialVoteCount, initialUserVote }: VoteButtonProps) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
   const [voteCount, setVoteCount] = useState(initialVoteCount);
   const [userVote, setUserVote] = useState<'up' | 'down' | null>(initialUserVote as 'up' | 'down' | null);
   const [isVoting, setIsVoting] = useState(false);
 
   const handleUpvote = async () => {
-    if (isVoting || isPending) return;
-
+    if (isVoting) return;
     setIsVoting(true);
 
     try {
@@ -31,11 +27,6 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
       if (result.success && result.newVoteCount !== undefined) {
         setVoteCount(result.newVoteCount);
         setUserVote(result.userVote as 'up' | 'down' | null);
-        
-        // Use startTransition for better UI updates
-        startTransition(() => {
-          router.refresh();
-        });
       } else if (result.error) {
         toast.error("Vote Failed", {
           description: result.error,
@@ -52,8 +43,7 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
   };
 
   const handleDownvote = async () => {
-    if (isVoting || isPending) return;
-
+    if (isVoting) return;
     setIsVoting(true);
 
     try {
@@ -62,11 +52,6 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
       if (result.success && result.newVoteCount !== undefined) {
         setVoteCount(result.newVoteCount);
         setUserVote(result.userVote as 'up' | 'down' | null);
-        
-        // Use startTransition for better UI updates
-        startTransition(() => {
-          router.refresh();
-        });
       } else if (result.error) {
         toast.error("Vote Failed", {
           description: result.error,
@@ -93,9 +78,9 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
             : 'hover:bg-primary/10 hover:text-primary'
         }`}
         onClick={handleUpvote}
-        disabled={isVoting || isPending}
+        disabled={isVoting}
       >
-        {isVoting || isPending ? (
+        {isVoting ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
           <ArrowUp className={`h-5 w-5 ${userVote === 'up' ? 'fill-current' : ''}`} />
@@ -113,7 +98,7 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
             : 'hover:bg-destructive/10 hover:text-destructive'
         }`}
         onClick={handleDownvote}
-        disabled={isVoting || isPending}
+        disabled={isVoting}
       >
         <ArrowDown className={`h-5 w-5 ${userVote === 'down' ? 'fill-current' : ''}`} />
       </Button>

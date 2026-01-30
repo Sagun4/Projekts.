@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { ArrowRight, SparkleIcon, RocketIcon, EyeIcon, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, SparkleIcon, RocketIcon, TrendingUp, Users } from "lucide-react";
 
 const Pbadge = () => {
   return (

@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { products } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/admin";
 
@@ -82,7 +82,7 @@ export async function getAllProductsAdmin() {
     const allProducts = await db
       .select()
       .from(products)
-      .orderBy(products.createdAt);
+      .orderBy(desc(products.createdAt));
 
     return allProducts;
   } catch (error) {

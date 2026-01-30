@@ -12,7 +12,7 @@ export default async function Featured() {
         <section className="py-20 bg-linear-to-b from-muted/20 to-background">
             <div className="wrapper">
                 <div className="flex items-center justify-between mb-8">
-                   <h1><SectionHeader title="Featured Products" icon={StarIcon} description="Top-voted products from our community" /></h1>
+                   <SectionHeader title="Featured Products" icon={StarIcon} description="Top-voted products from our community" />
                    <Button asChild variant="outline" className="m-4 group">
                        <Link href="/explore" className="gap-2">
                            See All 

@@ -1,9 +1,8 @@
 import SectionHeader from "../ui/common/sectionHeader";
 import { Button } from "@/components/ui/button";
-import { CornerRightUpIcon } from "lucide-react";
+import { CornerRightUpIcon, RocketIcon } from "lucide-react";
 import Link from "next/link";
 import ProductCard from "../products/product-card";
-import { RocketIcon} from "lucide-react";
 import { getRecentlyLaunchedProducts } from "@/lib/products/products-select";
 
 export default async function RecentlyAdded() {
@@ -13,7 +12,7 @@ export default async function RecentlyAdded() {
         <section className="py-20 bg-linear-to-b from-background to-muted/20">
             <div className="wrapper">
                 <div className="flex items-center justify-between mb-8">
-                   <h1><SectionHeader title="Recently Added" icon={RocketIcon} description="Fresh projects from innovative creators" /></h1>
+                   <SectionHeader title="Recently Added" icon={RocketIcon} description="Fresh projects from innovative creators" />
                    <Button asChild variant="outline" className="m-4 group">
                        <Link href="/explore" className="gap-2">
                            See All 

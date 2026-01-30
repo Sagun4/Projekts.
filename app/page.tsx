@@ -5,28 +5,13 @@ import RecentlyAdded from "../components/home/recently-added";
 
 export const dynamic = 'force-dynamic';
 
-function FeaturedSkeleton() {
+function SectionSkeleton() {
   return (
-    <section className="py-20 bg-muted/dark">
+    <section className="py-20">
       <div className="wrapper">
         <div className="h-16 mb-8 animate-pulse bg-muted rounded" />
         <div className="grid-wrapper">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-64 animate-pulse bg-muted rounded-lg" />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RecentlyAddedSkeleton() {
-  return (
-    <section className="py-20 bg-muted/dark">
-      <div className="wrapper">
-        <div className="h-16 mb-8 animate-pulse bg-muted rounded" />
-        <div className="grid-wrapper">
-          {[...Array(6)].map((_, i) => (
+          {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="h-64 animate-pulse bg-muted rounded-lg" />
           ))}
         </div>
@@ -39,10 +24,10 @@ export default function Page() {
   return (
     <div>
       <HeroSection />
-      <Suspense fallback={<FeaturedSkeleton />}>
+      <Suspense fallback={<SectionSkeleton />}>
         <Featured />
       </Suspense>
-      <Suspense fallback={<RecentlyAddedSkeleton />}>
+      <Suspense fallback={<SectionSkeleton />}>
         <RecentlyAdded />
       </Suspense>
     </div>

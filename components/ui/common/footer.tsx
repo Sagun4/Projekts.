@@ -1,6 +1,6 @@
-"use client";
-
 export default function Footer() {
+    const currentYear = new Date().getFullYear();
+    
     return (
         <footer className="w-full border-t bg-background">
             <div className="wrapper py-8">
@@ -12,7 +12,7 @@ export default function Footer() {
                         </p>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                        © {new Date().getFullYear()} Projekts. All rights reserved.
+                        © {currentYear} Projekts. All rights reserved.
                     </p>
                 </div>
             </div>
