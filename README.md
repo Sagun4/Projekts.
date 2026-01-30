@@ -2,6 +2,8 @@
 
 A modern product discovery and voting platform built with Next.js 16, featuring authentication, organization support, and admin moderation.
 
+🔗 **Live Demo**: [projekts-web.vercel.app](https://projekts-web.vercel.app/)
+
 ## Features
 
 - 🚀 **Product Submission** - Users can submit and share products
