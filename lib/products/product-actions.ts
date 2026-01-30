@@ -274,10 +274,7 @@ export async function downvoteProduct(productId: number) {
       newVoteCount = product.voteCount - 1;
     }
 
-    // Ensure vote count doesn't go below 0
-    newVoteCount = Math.max(0, newVoteCount);
-
-    // Update product vote count
+    // Update product vote count (allow negative values)
     await db
       .update(products)
       .set({ voteCount: newVoteCount })
