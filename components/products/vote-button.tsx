@@ -5,16 +5,15 @@ import { Button } from "@/components/ui/button";
 import { ArrowUp, ArrowDown, Loader2 } from "lucide-react";
 import { upvoteProduct, downvoteProduct } from "@/lib/products/product-actions";
 import { toast } from "sonner";
+import type { VoteButtonProps } from "@/lib/types";
 
-interface VoteButtonProps {
-  productId: number;
-  initialVoteCount: number;
-  initialUserVote?: string | null;
-}
-
+/**
+ * Interactive vote button component with optimistic UI updates.
+ * Handles upvote/downvote with loading states and error handling.
+ */
 export default function VoteButton({ productId, initialVoteCount, initialUserVote }: VoteButtonProps) {
   const [voteCount, setVoteCount] = useState(initialVoteCount);
-  const [userVote, setUserVote] = useState<'up' | 'down' | null>(initialUserVote as 'up' | 'down' | null);
+  const [userVote, setUserVote] = useState<string | null>(initialUserVote ?? null);
   const [isVoting, setIsVoting] = useState(false);
 
   const handleUpvote = async () => {
@@ -26,14 +25,14 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
 
       if (result.success && result.newVoteCount !== undefined) {
         setVoteCount(result.newVoteCount);
-        setUserVote(result.userVote as 'up' | 'down' | null);
+        setUserVote(result.userVote ?? null);
       } else if (result.error) {
         toast.error("Vote Failed", {
           description: result.error,
         });
       }
     } catch (error) {
-      console.error("Error upvoting:", error);
+      console.error("[VoteButton] Error upvoting:", error);
       toast.error("Error", {
         description: "An error occurred while voting. Please try again.",
       });
@@ -51,14 +50,14 @@ export default function VoteButton({ productId, initialVoteCount, initialUserVot
 
       if (result.success && result.newVoteCount !== undefined) {
         setVoteCount(result.newVoteCount);
-        setUserVote(result.userVote as 'up' | 'down' | null);
+        setUserVote(result.userVote ?? null);
       } else if (result.error) {
         toast.error("Vote Failed", {
           description: result.error,
         });
       }
     } catch (error) {
-      console.error("Error downvoting:", error);
+      console.error("[VoteButton] Error downvoting:", error);
       toast.error("Error", {
         description: "An error occurred while voting. Please try again.",
       });

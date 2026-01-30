@@ -5,12 +5,12 @@ import { products, votes } from "@/db/schema";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { productSchema, type ProductFormData } from "./product-validation";
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 
 export async function submitProduct(data: ProductFormData) {
   try {
     // Get authenticated user and organization
-    const { userId, orgId, orgRole } = await auth();
+    const { userId, orgId } = await auth();
     
     if (!userId) {
       return {
@@ -77,11 +77,12 @@ export async function submitProduct(data: ProductFormData) {
       success: true,
       message: "Product submitted successfully! It will be reviewed shortly.",
     };
-  } catch (error: any) {
-    console.error("Error submitting product:", error);
+  } catch (error: unknown) {
+    console.error("[submitProduct] Error submitting product:", error);
     
     // Check for unique constraint violation (duplicate slug)
-    if (error?.code === "23505") {
+    const errorWithCode = error as { code?: string };
+    if (errorWithCode?.code === "23505") {
       return {
         success: false,
         error: "This slug is already taken. Please choose a different name or modify the slug to make it unique.",

@@ -5,6 +5,7 @@ import ProductCard from "@/components/products/product-card";
 import SectionHeader from "@/components/ui/common/sectionHeader";
 import { Building2 } from "lucide-react";
 import { Suspense } from "react";
+import Image from "next/image";
 
 function ProductsSkeleton() {
   return (
@@ -83,9 +84,11 @@ export default async function OrganizationPage({
         <div className="mb-8">
           <div className="flex items-center gap-4 mb-4">
             {organization.imageUrl ? (
-              <img 
+              <Image 
                 src={organization.imageUrl} 
                 alt={organization.name}
+                width={64}
+                height={64}
                 className="h-16 w-16 rounded-lg object-cover"
               />
             ) : (

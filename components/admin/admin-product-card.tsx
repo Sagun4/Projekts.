@@ -8,24 +8,19 @@ import { Check, X, Trash2, ExternalLink } from "lucide-react";
 import { approveProduct, rejectProduct, deleteProduct } from "@/lib/products/admin-actions";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "sonner";
+import type { Product } from "@/lib/types";
 
-interface Product {
-  id: number;
-  name: string;
-  slug: string;
-  tagline?: string | null;
-  description?: string | null;
-  tags?: string[] | null;
-  websiteUrl?: string | null;
-  voteCount: number;
-  status?: string | null;
-  submittedBy?: string | null;
-  createdAt?: Date | null;
+interface AdminProductCardProps {
+  product: Product;
 }
 
-export default function AdminProductCard({ product }: { product: Product }) {
+/**
+ * Admin product card with approve/reject/delete actions.
+ * Displays product details with status badge and admin controls.
+ */
+export default function AdminProductCard({ product }: AdminProductCardProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const [localStatus, setLocalStatus] = useState(product.status);
+  const [localStatus, setLocalStatus] = useState<string | null>(product.status ?? null);
 
   const handleApprove = async () => {
     setIsLoading(true);

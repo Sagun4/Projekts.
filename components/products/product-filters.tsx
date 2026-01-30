@@ -35,7 +35,7 @@ export default function ProductFilters({ products }: ProductFiltersProps) {
 
   const filteredAndSortedProducts = useMemo(() => {
     // Filter products based on search query
-    let filtered = products.filter((product) => {
+    const filtered = products.filter((product) => {
       const query = searchQuery.toLowerCase();
       const matchesName = product.name.toLowerCase().includes(query);
       const matchesTagline = product.tagline?.toLowerCase().includes(query);
@@ -91,7 +91,7 @@ export default function ProductFilters({ products }: ProductFiltersProps) {
         
         <div className="flex items-center gap-2 sm:w-auto w-full">
           <SortAsc className="h-4 w-4 text-muted-foreground hidden sm:block" />
-          <Select value={sortBy} onValueChange={(value: any) => setSortBy(value)}>
+          <Select value={sortBy} onValueChange={(value: "votes" | "newest" | "oldest" | "name") => setSortBy(value)}>
             <SelectTrigger className="w-full sm:w-45">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>

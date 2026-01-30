@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Home, Compass, Shield, Menu, X } from "lucide-react";
-import { SignInButton, SignUpButton, UserButton, SignedIn, SignedOut, useAuth, useUser } from "@clerk/nextjs";
+import { SignInButton, SignUpButton, UserButton, SignedIn, SignedOut, useUser } from "@clerk/nextjs";
 import OrganizationSwitcher from "@/components/organization/organization-switcher";
 import ThemeToggle from "@/components/theme-toggle";
 import { useState } from "react";
 
 export default function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const { userId } = useAuth();
     const { user } = useUser();
     const isAdmin = user?.publicMetadata?.isAdmin === true;
 

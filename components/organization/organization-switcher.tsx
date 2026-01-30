@@ -3,6 +3,7 @@
 import { useOrganization, useOrganizationList } from "@clerk/nextjs";
 import { Building2, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,9 +73,11 @@ export default function OrganizationSwitcher() {
           >
             <div className="flex items-center gap-2">
               {membership.organization.imageUrl ? (
-                <img
+                <Image
                   src={membership.organization.imageUrl}
                   alt={membership.organization.name}
+                  width={32}
+                  height={32}
                   className="h-8 w-8 rounded object-cover"
                 />
               ) : (
