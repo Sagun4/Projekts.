@@ -1,95 +1,144 @@
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { ArrowRight, SparkleIcon, RocketIcon, TrendingUp, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  Compass,
+  Globe,
+  ThumbsUp,
+  Layers,
+  Plus,
+} from "lucide-react";
+import type { SiteStats } from "@/lib/types";
+import HeroSearch from "./hero-search";
 
-const Pbadge = () => {
-  return (
-    <Badge 
-      variant="outline"
-      className="mb-6 rounded-full px-4 py-2 font-medium border-primary/20 bg-primary/5 backdrop-blur-sm"
-    >
-      <span className="animate-pulse mr-2 text-primary">●</span>
-      <span className="bg-linear-to-r from-primary to-purple-600 bg-clip-text text-transparent">
-        Get connected and share your ideas
-      </span>
-    </Badge>
-  );
-};
+interface HeroSectionProps {
+  stats: SiteStats;
+}
 
-export default function HeroSection() {
+export default function HeroSection({ stats }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-background via-background to-muted/20 py-12 sm:py-16 md:py-20 lg:py-24">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-purple-500/10 rounded-full blur-3xl" />
-      </div>
+    <section className="relative overflow-hidden border-b border-border/70 bg-background py-14 sm:py-20 lg:py-24">
+      {/* Subtle architectural dot grid & ambient top glow */}
+      <div className="absolute inset-0 bg-dot-grid opacity-45 -z-10" />
+      <div
+        aria-hidden="true"
+        className="absolute -top-32 left-1/2 -translate-x-1/2 h-80 w-[42rem] rounded-full bg-primary/12 blur-3xl -z-10"
+      />
 
       <div className="wrapper">
-        <div className="flex flex-col items-center text-center">
-          <Pbadge />
-          
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold bg-linear-to-r from-foreground via-foreground to-foreground/60 bg-clip-text text-transparent mb-4 sm:mb-6 leading-tight px-4">
-            Discover the Next Big Thing
+        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+          {/* Status Pill */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-xs backdrop-blur-sm mb-6">
+            <span className="relative flex size-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full size-2 bg-primary" />
+            </span>
+            <span>Community-Ranked Website Showcase</span>
+          </div>
+
+          {/* Display Headline */}
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.06] mb-5">
+            Discover websites{" "}
+            <span className="text-primary">worth bookmarking.</span>
           </h1>
-          
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 sm:mb-10 max-w-2xl leading-relaxed px-4">
-            A community-driven platform where innovators showcase their projects, 
-            get feedback, and connect with like-minded creators worldwide.
+
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
+            Explore standout web products, indie tools, and design-forward sites.
+            Upvote the gems, downvote the noise, and submit what you built.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-12 sm:mb-16 w-full px-4 sm:w-auto">
-            <Button 
-              asChild 
-              size="lg" 
-              className="text-sm sm:text-base px-6 sm:px-8 w-full sm:w-auto bg-linear-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30"
+
+          {/* Search Bar */}
+          <div className="w-full mb-6">
+            <HeroSearch />
+          </div>
+
+          {/* Primary Actions */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-8">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full px-7 w-full sm:w-auto shadow-md shadow-primary/20"
             >
               <Link href="/explore" className="gap-2">
-                <SparkleIcon className="h-5 w-5" /> 
-                Explore Products
+                <Compass className="size-4" />
+                Explore Showcase
               </Link>
             </Button>
-            <Button 
-              asChild 
-              size="lg" 
-              variant="outline" 
-              className="text-sm sm:text-base px-6 sm:px-8 w-full sm:w-auto border-2 hover:bg-primary/5"
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full px-7 w-full sm:w-auto bg-card/80 hover:border-primary/40"
             >
               <Link href="/share" className="gap-2">
-                Share Your Product
-                <ArrowRight className="h-5 w-5" />
+                <Plus className="size-4" />
+                Submit Your Website
+                <ArrowRight className="size-4" />
               </Link>
             </Button>
           </div>
-          
-          {/* Enhanced Stats Section */}
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 w-full max-w-4xl px-4">
-            <div className="group relative p-6 sm:p-8 bg-linear-to-br from-background to-muted/50 border border-border rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-              <RocketIcon className="relative w-10 h-10 sm:w-12 sm:h-12 text-primary mb-3 sm:mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="relative text-3xl sm:text-4xl font-bold mb-2 bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
-                1,234+
-              </h3>
-              <p className="relative text-muted-foreground text-sm font-medium">Projects Shared</p>
+
+          {/* Live Category Quick-Filter Chips */}
+          {stats.topTags.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+              <span className="text-xs font-medium text-muted-foreground mr-1">
+                Trending tags:
+              </span>
+              {stats.topTags.slice(0, 6).map(({ tag }) => (
+                <Link
+                  key={tag}
+                  href={`/explore?tag=${encodeURIComponent(tag)}`}
+                  className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+                >
+                  {tag}
+                </Link>
+              ))}
             </div>
-            
-            <div className="group relative p-6 sm:p-8 bg-linear-to-br from-background to-muted/50 border border-border rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-              <TrendingUp className="relative w-10 h-10 sm:w-12 sm:h-12 text-primary mb-3 sm:mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="relative text-3xl sm:text-4xl font-bold mb-2 bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
-                50K+
-              </h3>
-              <p className="relative text-muted-foreground text-sm font-medium">Monthly Views</p>
+          )}
+
+          {/* Real Live Stats Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full max-w-3xl">
+            <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-card/85 p-4 text-left backdrop-blur-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Globe className="size-5" />
+              </div>
+              <div>
+                <div className="font-mono tabular-nums text-2xl font-bold text-foreground">
+                  {stats.totalWebsites}
+                </div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  Websites Showcased
+                </div>
+              </div>
             </div>
-            
-            <div className="group relative p-6 sm:p-8 bg-linear-to-br from-background to-muted/50 border border-border rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary/50 hover:-translate-y-1">
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-              <Users className="relative w-10 h-10 sm:w-12 sm:h-12 text-primary mb-3 sm:mb-4 group-hover:scale-110 transition-transform" />
-              <h3 className="relative text-3xl sm:text-4xl font-bold mb-2 bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
-                800+
-              </h3>
-              <p className="relative text-muted-foreground text-sm font-medium">Active Creators</p>
+
+            <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-card/85 p-4 text-left backdrop-blur-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-upvote/10 text-upvote">
+                <ThumbsUp className="size-5" />
+              </div>
+              <div>
+                <div className="font-mono tabular-nums text-2xl font-bold text-foreground">
+                  {stats.totalVotes.toLocaleString()}
+                </div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  Community Votes Cast
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-card/85 p-4 text-left backdrop-blur-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-downvote/10 text-downvote">
+                <Layers className="size-5" />
+              </div>
+              <div>
+                <div className="font-mono tabular-nums text-2xl font-bold text-foreground">
+                  {stats.totalCategories}
+                </div>
+                <div className="text-xs font-medium text-muted-foreground">
+                  Active Categories
+                </div>
+              </div>
             </div>
           </div>
         </div>

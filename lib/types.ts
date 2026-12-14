@@ -1,3 +1,5 @@
+import type { ComponentType } from "react";
+
 /**
  * Shared TypeScript types for the Projekts. application
  */
@@ -28,13 +30,25 @@ export interface ProductWithVote extends Product {
   userVote?: VoteType | string | null; // DB returns string, but we expect VoteType
 }
 
+export interface SiteStats {
+  totalWebsites: number;
+  totalVotes: number;
+  totalCategories: number;
+  topTags: { tag: string; count: number }[];
+}
+
 // ============= Action Response Types =============
 
 export interface ActionResponse<T = void> {
   success: boolean;
   error?: string;
+  message?: string;
   fieldErrors?: Record<string, string[]>;
   data?: T;
+}
+
+export interface SubmitProductResponse extends ActionResponse {
+  slug?: string;
 }
 
 export interface VoteResponse extends ActionResponse {
@@ -55,16 +69,21 @@ export interface OrganizationContext {
 
 export interface ProductCardProps {
   product: ProductWithVote;
+  variant?: "grid" | "list";
+  rank?: number;
 }
 
 export interface VoteButtonProps {
   productId: number;
   initialVoteCount: number;
   initialUserVote?: VoteType | string | null;
+  variant?: "pill" | "vertical" | "compact";
+  stopPropagation?: boolean;
 }
 
 export interface SectionHeaderProps {
   title: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string }>;
   description: string;
+  eyebrow?: string;
 }

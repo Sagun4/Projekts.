@@ -10,24 +10,34 @@ export async function approveProduct(productId: number) {
   try {
     await requireAdmin();
 
-    await db
+    const [updated] = await db
       .update(products)
-      .set({ 
+      .set({
         status: "approved",
-        approvedAt: new Date()
+        approvedAt: new Date(),
       })
-      .where(eq(products.id, productId));
+      .where(eq(products.id, productId))
+      .returning({ slug: products.slug, organizationId: products.organizationId });
+
+    if (!updated) {
+      return { success: false, error: "Product not found" };
+    }
 
     revalidatePath("/admin");
     revalidatePath("/");
     revalidatePath("/explore");
+    revalidatePath(`/products/${updated.slug}`);
+    if (updated.organizationId) {
+      revalidatePath(`/organization/${updated.organizationId}`);
+    }
 
     return { success: true };
   } catch (error) {
     console.error("Error approving product:", error);
-    return { 
-      success: false, 
-      error: error instanceof Error ? error.message : "Failed to approve product" 
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to approve product",
     };
   }
 }
@@ -36,19 +46,31 @@ export async function rejectProduct(productId: number) {
   try {
     await requireAdmin();
 
-    await db
+    const [updated] = await db
       .update(products)
       .set({ status: "rejected" })
-      .where(eq(products.id, productId));
+      .where(eq(products.id, productId))
+      .returning({ slug: products.slug, organizationId: products.organizationId });
+
+    if (!updated) {
+      return { success: false, error: "Product not found" };
+    }
 
     revalidatePath("/admin");
+    revalidatePath("/");
+    revalidatePath("/explore");
+    revalidatePath(`/products/${updated.slug}`);
+    if (updated.organizationId) {
+      revalidatePath(`/organization/${updated.organizationId}`);
+    }
 
     return { success: true };
   } catch (error) {
     console.error("Error rejecting product:", error);
-    return { 
-      success: false, 
-      error: error instanceof Error ? error.message : "Failed to reject product" 
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to reject product",
     };
   }
 }
@@ -57,20 +79,30 @@ export async function deleteProduct(productId: number) {
   try {
     await requireAdmin();
 
-    await db
+    const [deleted] = await db
       .delete(products)
-      .where(eq(products.id, productId));
+      .where(eq(products.id, productId))
+      .returning({ slug: products.slug, organizationId: products.organizationId });
+
+    if (!deleted) {
+      return { success: false, error: "Product not found" };
+    }
 
     revalidatePath("/admin");
     revalidatePath("/");
     revalidatePath("/explore");
+    revalidatePath(`/products/${deleted.slug}`);
+    if (deleted.organizationId) {
+      revalidatePath(`/organization/${deleted.organizationId}`);
+    }
 
     return { success: true };
   } catch (error) {
     console.error("Error deleting product:", error);
-    return { 
-      success: false, 
-      error: error instanceof Error ? error.message : "Failed to delete product" 
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to delete product",
     };
   }
 }

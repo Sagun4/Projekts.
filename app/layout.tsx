@@ -5,41 +5,59 @@ import Footer from "@/components/ui/common/footer";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/sonner";
 
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Projekts. - Discover Amazing Products",
+    default: "Projekts. — Showcase Websites & Community Upvotes",
     template: "%s | Projekts.",
   },
-  description: "Discover, vote, and share amazing products from the community. A product discovery platform for innovators and creators.",
-  keywords: ["products", "discovery", "voting", "community", "innovation", "startups"],
+  description:
+    "Discover curated websites, upvote your favorites, and share your web creations with a community of builders and designers.",
+  keywords: [
+    "website showcase",
+    "web design directory",
+    "product discovery",
+    "community voting",
+    "upvote",
+    "startups",
+  ],
   authors: [{ name: "Projekts. Team" }],
   creator: "Projekts.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
+  ),
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "Projekts. - Discover Amazing Products",
-    description: "Discover, vote, and share amazing products from the community.",
+    title: "Projekts. — Showcase Websites & Community Upvotes",
+    description:
+      "Discover curated websites, upvote your favorites, and share your web creations with the community.",
     siteName: "Projekts.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projekts. - Discover Amazing Products",
-    description: "Discover, vote, and share amazing products from the community.",
+    title: "Projekts. — Showcase Websites & Community Upvotes",
+    description:
+      "Discover curated websites, upvote your favorites, and share your web creations with the community.",
   },
   robots: {
     index: true,
@@ -74,18 +92,24 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Suspense fallback={
-          <div className="min-h-screen flex flex-col">
-            <div className="h-16 w-full border-b bg-background animate-pulse" />
-            <div className="flex-1" />
-            <div className="w-full h-64 bg-muted animate-pulse" />
-          </div>
-        }>
+      <body
+        className={`${plusJakartaSans.variable} ${inter.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/15 selection:text-primary`}
+      >
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex flex-col">
+              <div className="h-16 w-full border-b bg-background animate-pulse" />
+              <div className="flex-1" />
+              <div className="w-full h-48 bg-muted animate-pulse" />
+            </div>
+          }
+        >
           <ClerkProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
+            <div className="min-h-screen flex flex-col">
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
             <Toaster position="top-right" richColors closeButton />
           </ClerkProvider>
         </Suspense>

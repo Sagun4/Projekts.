@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { eq, desc, and } from "drizzle-orm";
+import { addUserVotes, getUserIdSafe } from "./products-select";
 
 export async function getOrganizationProducts(organizationId: string) {
   try {
@@ -19,6 +20,8 @@ export async function getOrganizationProducts(organizationId: string) {
 
 export async function getOrganizationApprovedProducts(organizationId: string) {
   try {
+    const userId = await getUserIdSafe();
+
     const orgProducts = await db
       .select()
       .from(products)
@@ -30,7 +33,7 @@ export async function getOrganizationApprovedProducts(organizationId: string) {
       )
       .orderBy(desc(products.voteCount));
 
-    return orgProducts;
+    return addUserVotes(orgProducts, userId);
   } catch (error) {
     console.error("Error fetching organization approved products:", error);
     return [];

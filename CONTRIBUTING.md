@@ -9,7 +9,7 @@ By participating in this project, you agree to maintain a respectful and inclusi
 ## Getting Started
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/Projekt..git`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/projet.git`
 3. Create a feature branch: `git checkout -b feature/your-feature-name`
 4. Install dependencies: `npm install`
 5. Copy environment variables: `cp .env.example .env.local`
@@ -41,11 +41,12 @@ chore: maintenance tasks
 
 ### Pull Request Process
 
-1. Ensure your code builds without errors: `npm run build`
+1. Check for TypeScript errors: `npx tsc --noEmit`
 2. Run the linter: `npm run lint`
-3. Update documentation if needed
-4. Create a pull request with a clear description
-5. Link any related issues
+3. Ensure your code builds without errors: `npm run build`
+4. Update documentation if needed
+5. Create a pull request with a clear description
+6. Link any related issues
 
 ### Project Structure
 
@@ -73,9 +74,10 @@ chore: maintenance tasks
 Before submitting a PR:
 
 1. Test your changes locally
-2. Verify the build succeeds: `npm run build`
-3. Check for TypeScript errors
-4. Test on different screen sizes (mobile, tablet, desktop)
+2. Check for TypeScript errors: `npx tsc --noEmit`
+3. Run the linter: `npm run lint`
+4. Verify the build succeeds: `npm run build`
+5. Test on different screen sizes (mobile, tablet, desktop)
 
 ## Questions?
 
